@@ -64,7 +64,7 @@ function App() {
   const [form, setForm] = useState({ ...emptyForm });
 
   useEffect(() => {
-    axios.get("${API_URL}/api/applications")
+    axios.get(`${API_URL}/api/applications`)
       .then(response => {
         setApplications(response.data.map(app => ({
           ...app,
@@ -157,7 +157,7 @@ function App() {
     e.preventDefault();
 
     try {
-      const response = await axios.post("${API_URL}/api/applications", {
+      const response = await axios.post(`${API_URL}/api/applications`, {
         company: form.company,
         role: form.role,
         status: form.status,
@@ -696,7 +696,7 @@ function App() {
 
                     try {
                       await axios.patch(
-                        "${API_URL}/api/applications/" + appId,
+                        `${API_URL}/api/applications/${appId}`,
                         { status }
                       );
 
