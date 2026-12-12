@@ -8,7 +8,12 @@ dotenv.config();
 const { Pool } = pg;
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://interntrack-taupe.vercel.app"
+    ]
+}));
 app.use(express.json());
 
 const pool = new Pool(
