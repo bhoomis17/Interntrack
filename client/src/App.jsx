@@ -1,5 +1,6 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 import {
   LayoutDashboard, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined,
   Settings, Search, Plus, Bell, ChevronDown, MoreHorizontal,
@@ -63,7 +64,7 @@ function App() {
   const [form, setForm] = useState({ ...emptyForm });
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/applications")
+    axios.get("${API_URL}/api/applications")
       .then(response => {
         setApplications(response.data.map(app => ({
           ...app,
@@ -156,7 +157,7 @@ function App() {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:5000/api/applications", {
+      const response = await axios.post("${API_URL}/api/applications", {
         company: form.company,
         role: form.role,
         status: form.status,
@@ -195,7 +196,7 @@ function App() {
   async function updateStatus(id, status) {
     try {
       const response = await axios.patch(
-        `http://localhost:5000/api/applications/${id}`,
+        `${API_URL}/api/applications/${id}`,
         { status }
       );
 
@@ -231,7 +232,7 @@ function App() {
 
     try {
       const response = await axios.patch(
-        `http://localhost:5000/api/applications/${editId}`,
+        `${API_URL}/api/applications/${editId}`,
         {
           company: form.company,
           role: form.role,
@@ -280,7 +281,7 @@ function App() {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/applications/${id}`);
+      await axios.delete(`${API_URL}/api/applications/${id}`);
       setApplications(prev => prev.filter(app => app.id !== id));
     } catch (error) {
       console.error("Could not delete application:", error);
@@ -695,7 +696,7 @@ function App() {
 
                     try {
                       await axios.patch(
-                        "http://localhost:5000/api/applications/" + appId,
+                        "${API_URL}/api/applications/" + appId,
                         { status }
                       );
 
